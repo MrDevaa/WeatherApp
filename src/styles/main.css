@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+/* Frosted-glass surface used by every card. */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.12) inset,
+    0 12px 40px -12px rgb(2 6 23 / 0.45);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+@utility glass-strong {
+  background-color: rgb(15 23 42 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-slate-950);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.8);
+    outline-offset: 2px;
+  }
+}
+
+/* Ambient backgrounds, one per weather scene (see domain/weather-scene.ts). */
+.scene-default {
+  background: linear-gradient(160deg, #0b1023 0%, #1e3a8a 55%, #0e7490 100%);
+}
+.scene-clear-day {
+  background: linear-gradient(165deg, #38bdf8 0%, #3b82f6 50%, #6366f1 100%);
+}
+.scene-clear-night {
+  background: linear-gradient(165deg, #020617 0%, #1e1b4b 55%, #312e81 100%);
+}
+.scene-cloudy-day {
+  background: linear-gradient(165deg, #7c8ea8 0%, #52637e 50%, #334155 100%);
+}
+.scene-cloudy-night {
+  background: linear-gradient(165deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+}
+.scene-rain {
+  background: linear-gradient(165deg, #1e293b 0%, #1e3a8a 55%, #0f172a 100%);
+}
+.scene-snow {
+  background: linear-gradient(165deg, #94a3b8 0%, #64748b 50%, #3b4a63 100%);
+}
+.scene-storm {
+  background: linear-gradient(165deg, #111827 0%, #312e81 55%, #030712 100%);
+}
+.scene-fog {
+  background: linear-gradient(165deg, #9ca3af 0%, #6b7280 50%, #374151 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
